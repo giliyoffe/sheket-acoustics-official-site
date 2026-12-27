@@ -953,3 +953,10 @@ html.quiet .scene .lights { opacity: 0.8; }
 @media (min-width: 900px) { .topbar a[href^="mailto:"], .topbar a[href^="tel:"] { font-size: 1.15rem; } .topbar .tb-left { gap: 28px; } }
 @media (max-width: 480px) { .topbar .wrap { padding-inline: 12px; } .topbar .tb-left { gap: 4px 14px; justify-content: center; } .topbar a[href^="mailto:"], .topbar a[href^="tel:"] { font-size: 1rem; } }
 @media (max-width: 374px) { .topbar a[href^="mailto:"], .topbar a[href^="tel:"] { font-size: 0.95rem; } }
+
+/* ===== v16: even bigger email in the top bar ===== */
+.topbar a[href^="mailto:"] { font-size: 1.4rem; line-height: 1.3; }
+@media (min-width: 900px) { .topbar a[href^="mailto:"] { font-size: 1.6rem; } }
+@media (max-width: 480px) { .topbar a[href^="mailto:"] { font-size: 1.16rem; } .topbar a[href^="tel:"] { font-size: 0.98rem; } .topbar .tb-left { column-gap: 12px; } }
+@media (max-width: 385px) { .topbar a[href^="mailto:"] { font-size: 1.06rem; } .topbar a[href^="tel:"] { font-size: 0.9rem; } }
+@media (max-width: 350px) { .topbar a[href^="mailto:"] { font-size: 1.3rem; } .topbar a[href^="tel:"] { font-size: 1rem; } }
