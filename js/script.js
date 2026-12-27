@@ -123,3 +123,55 @@ document.addEventListener("DOMContentLoaded", function () {
     blocks.forEach(function (b) { obs.observe(b); });
   }
 });
+
+// ===== Motion: short, one-time effects, skipped when the visitor prefers reduced motion =====
+document.addEventListener("DOMContentLoaded", function () {
+  var waves = document.querySelector(".hero-waves");
+  if (waves) {
+    var count = window.innerWidth < 640 ? 36 : 90;
+    for (var i = 0; i < count; i++) {
+      var bar = document.createElement("i");
+      var h = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21));
+      bar.style.setProperty("--h", h.toFixed(2));
+      bar.style.setProperty("--d", ((i % 7) * 0.05).toFixed(2) + "s");
+      waves.appendChild(bar);
+    }
+  }
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  // Sections rise gently into place
+  document.documentElement.classList.add("motion");
+  var show = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      show.unobserve(el);
+      el.classList.add("in");
+      setTimeout(function () { el.classList.remove("reveal", "in"); }, 700);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach(function (el) { show.observe(el); });
+
+  // Numbers count up once
+  var countUp = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      countUp.unobserve(el);
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      var suffix = el.getAttribute("data-suffix") || "";
+      var start = null;
+      el.style.minWidth = el.offsetWidth + "px";
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll("[data-count]").forEach(function (el) { countUp.observe(el); });
+});
