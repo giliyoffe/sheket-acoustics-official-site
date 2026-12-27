@@ -732,3 +732,59 @@ body { padding-bottom: 76px; }
 @keyframes ring { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
 @keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(255,140,90,0.65); } 70%, 100% { box-shadow: 0 0 0 18px rgba(255,140,90,0); } }
 @media print { html.motion .reveal { opacity: 1; transform: none; } }
+
+/* ===== v6: headline for people suffering from noise ===== */
+.hero h1 { max-width: none; margin-bottom: 20px; }
+.hero h1 span { display: block; }
+.hero h1 .ask { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; color: #ffd9c4; }
+.hero h1 .big { font-size: clamp(4rem, 8.6vw, 7rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; margin: 6px 0 20px; }
+.hero h1 .shake { display: inline-block; font-weight: inherit; }
+.hero h1 .who { display: inline-flex; align-items: center; gap: 12px; background: #fff; color: var(--ink); font-size: clamp(1.35rem, 2.9vw, 2.1rem); font-weight: 800; line-height: 1.2; padding: 12px 24px; border-radius: 16px; }
+.hero h1 .who svg { flex-shrink: 0; color: var(--cta); }
+.hero .lead { font-size: 1.25rem; max-width: 46ch; color: #eaf5f3; margin-bottom: 0; }
+.hero .lead strong { color: #fff; }
+.hero-inner { padding-top: 48px; }
+
+.noise-band { background: var(--ink); padding: 52px 0 60px; }
+.noise-band h2 { color: #fff; text-align: center; font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin-bottom: 30px; }
+.noise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 760px) { .noise-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.noise { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 168px; padding: 20px 10px; text-align: center; color: #fff; font-family: "Rubik", sans-serif; font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.2; background: rgba(255,255,255,0.06); border: 2px solid rgba(95,214,210,0.35); border-radius: 20px; transition: background .18s ease, border-color .18s ease; }
+.noise svg { width: 68px; height: 68px; color: #5fd6d2; }
+.noise:hover, .noise:focus-visible { background: var(--cta); border-color: var(--cta); }
+.noise:hover svg, .noise:focus-visible svg { color: #fff; }
+
+@media (max-width: 899px) {
+  .hero-inner { padding-top: 24px; }
+  .hero-flex { display: block; }
+  .exp-badge { position: absolute; top: 20px; left: 22px; width: 92px; height: 92px; }
+  .exp-badge .n { font-size: 2.2rem; }
+  .exp-badge .t { font-size: 0.74rem; margin-top: 2px; }
+  .hero h1 .ask { padding-inline-end: 104px; min-height: 72px; display: flex; align-items: center; }
+}
+@media (max-width: 480px) {
+  .hero h1 .big { font-size: 21vw; }
+  .hero h1 .who { display: flex; justify-content: center; padding: 12px 10px; font-size: min(1.45rem, 6.2vw); }
+  .hero .lead { font-size: 1.12rem; }
+}
+
+html.a11y-contrast .hero h1 .who svg { color: #000; }
+html.a11y-contrast .noise-band { background: #000; }
+html.a11y-contrast .noise { border-color: #fff; }
+html.a11y-contrast .noise svg { color: #fff; }
+
+/* the word "noise" rattles, then goes still (2 seconds, once) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .shake { animation: rattle 2s linear 0.4s 1; }
+}
+@keyframes rattle {
+  0%, 100% { transform: none; }
+  8% { transform: translate(-4px, 2px) rotate(-1.2deg); }
+  16% { transform: translate(4px, -2px) rotate(1.2deg); }
+  24% { transform: translate(-4px, -1px) rotate(-1deg); }
+  32% { transform: translate(3px, 2px) rotate(0.9deg); }
+  42% { transform: translate(-3px, 1px) rotate(-0.7deg); }
+  54% { transform: translate(2px, -1px) rotate(0.5deg); }
+  68% { transform: translate(-1px, 1px) rotate(-0.2deg); }
+  84% { transform: translate(1px, 0); }
+}
