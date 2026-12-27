@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var el = entry.target;
       show.unobserve(el);
       el.classList.add("in");
-      setTimeout(function () { el.classList.remove("reveal", "in"); }, 700);
+      setTimeout(function () { el.classList.remove("reveal", "in"); }, 1400);
     });
   }, { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach(function (el) { show.observe(el); });
@@ -174,4 +174,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, { threshold: 0.2 });
   document.querySelectorAll("[data-count]").forEach(function (el) { countUp.observe(el); });
+});
+
+// ===== "Hush the noise": calms the illustration and stops the looping motion =====
+document.addEventListener("DOMContentLoaded", function () {
+  var hush = document.querySelector(".hush");
+  if (!hush) return;
+  hush.addEventListener("click", function () {
+    var quiet = document.documentElement.classList.toggle("quiet");
+    hush.setAttribute("aria-pressed", quiet ? "true" : "false");
+    hush.querySelector("span").textContent = quiet ? "ששש... שקט. ככה זה מרגיש" : "השתיקו את הרעש";
+  });
 });
