@@ -176,13 +176,18 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-count]").forEach(function (el) { countUp.observe(el); });
 });
 
-// ===== "Hush the noise": calms the illustration and stops the looping motion =====
+// ===== Accessibility menu: stop looping animations =====
 document.addEventListener("DOMContentLoaded", function () {
-  var hush = document.querySelector(".hush");
-  if (!hush) return;
-  hush.addEventListener("click", function () {
-    var quiet = document.documentElement.classList.toggle("quiet");
-    hush.setAttribute("aria-pressed", quiet ? "true" : "false");
-    hush.querySelector("span").textContent = quiet ? "ששש... שקט. ככה זה מרגיש" : "השתיקו את הרעש";
-  });
+  var html = document.documentElement;
+  var btn = document.querySelector('[data-a11y="motion"]');
+  var reset = document.querySelector('[data-a11y="reset"]');
+  if (!btn) return;
+  function setStill(on) {
+    html.classList.toggle("quiet", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    try { localStorage.setItem("a11y-still", on ? "1" : "0"); } catch (e) {}
+  }
+  try { if (localStorage.getItem("a11y-still") === "1") setStill(true); } catch (e) {}
+  btn.addEventListener("click", function () { setStill(!html.classList.contains("quiet")); });
+  if (reset) reset.addEventListener("click", function () { setStill(false); });
 });
