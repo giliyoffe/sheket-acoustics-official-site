@@ -890,3 +890,6 @@ html.quiet .scene .lights { opacity: 0.8; }
 }
 .hero h1 .ask { font-size: clamp(1.5rem, 2.9vw, 2.2rem); line-height: 1.25; margin-bottom: 10px; text-wrap: balance; }
 @media (max-width: 360px) { .btn-phone { padding: 12px 14px; } .btn-phone .ph-txt b { font-size: 1.6rem; } }
+/* v9: audience list in the white box */
+.hero h1 .who { font-size: clamp(1.7rem, 3.1vw, 2.4rem); }
+.hero h1 .who small { font-size: clamp(1.12rem, 1.75vw, 1.35rem); line-height: 1.35; text-wrap: balance; }
