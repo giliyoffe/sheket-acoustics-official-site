@@ -935,3 +935,10 @@ html.quiet .scene .lights { opacity: 0.8; }
 @keyframes badge-pulse { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.07); } 30% { transform: scale(1); } }
 @keyframes badge-ring { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(1.55); opacity: 0; } }
 @keyframes badge-shine { 0% { background-position: 130% 0; } 35%, 100% { background-position: -60% 0; } }
+
+/* ===== v13: office phone numbers under the hero badges ===== */
+.hero-phones { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 12px; }
+.hero-phones a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-family: "Rubik", sans-serif; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+.hero-phones a:hover { color: #ffd9c4; text-decoration: underline; }
+@media (max-width: 899px) { .hero-text > .hero-phones { order: 6; } }
+@media (max-width: 480px) { .hero-phones { display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 32px; } }
