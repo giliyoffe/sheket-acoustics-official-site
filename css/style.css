@@ -893,3 +893,21 @@ html.quiet .scene .lights { opacity: 0.8; }
 /* v9: audience list in the white box */
 .hero h1 .who { font-size: clamp(1.7rem, 3.1vw, 2.4rem); }
 .hero h1 .who small { font-size: clamp(1.12rem, 1.75vw, 1.35rem); line-height: 1.35; text-wrap: balance; }
+
+/* ===== v10: illustration off for now (its styles above stay, for when it returns) ===== */
+@media (min-width: 900px) {
+  .hero-flex > .exp-badge { width: 210px; height: 210px; margin: 0 24px; }
+  .hero-flex > .exp-badge .n { font-size: 5rem; }
+  .hero-flex > .exp-badge .t { font-size: 1.2rem; }
+}
+@media (max-width: 899px) {
+  .hero-flex > .exp-badge { position: absolute; top: 24px; left: 22px; }
+  .hero h1 .ask { padding-inline-end: 106px; min-height: 94px; }
+}
+/* no stop button on the page now, so the motion ends by itself within 5 seconds (WCAG 2.2.2) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .shake { animation: rattle2 2.2s linear 0.3s 2; }
+  .hero-waves i { animation: quiet 4.6s ease-out var(--d, 0s) 1 both; }
+}
+.hero h1 .who { font-size: clamp(1.5rem, 2.7vw, 2.15rem); }
+.hero h1 .who-t { text-wrap: balance; }
