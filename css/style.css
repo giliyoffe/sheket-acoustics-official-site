@@ -920,3 +920,18 @@ html.quiet .scene .lights { opacity: 0.8; }
   .nav-links { gap: 20px; }
   .nav-call-desktop.btn-sm { font-size: 1.2rem; padding: 11px 18px; }
 }
+
+/* ===== v12: living 46 badge (stops with the accessibility "stop animations" switch) ===== */
+.exp-badge .n, .exp-badge .t { position: relative; z-index: 1; }
+.exp-badge::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.38) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .exp-badge { animation: badge-pulse 3s ease-in-out infinite; }
+  .exp-badge .ring { border-width: 3px; animation: badge-ring 3s ease-out infinite; }
+  .exp-badge .ring.r2 { animation-delay: 1s; }
+  .exp-badge .ring.r3 { animation-delay: 2s; }
+  .exp-badge::after { animation: badge-shine 4.5s ease-in-out 1.6s infinite; }
+  html.quiet .exp-badge, html.quiet .exp-badge::after, html.quiet .exp-badge .ring { animation: none; }
+}
+@keyframes badge-pulse { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.07); } 30% { transform: scale(1); } }
+@keyframes badge-ring { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes badge-shine { 0% { background-position: 130% 0; } 35%, 100% { background-position: -60% 0; } }
