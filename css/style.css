@@ -942,3 +942,14 @@ html.quiet .scene .lights { opacity: 0.8; }
 .hero-phones a:hover { color: #ffd9c4; text-decoration: underline; }
 @media (max-width: 899px) { .hero-text > .hero-phones { order: 6; } }
 @media (max-width: 480px) { .hero-phones { display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 32px; } }
+.hero-phones .fax { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fff; font-family: "Rubik", sans-serif; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+@media (min-width: 900px) { .hero-phones { column-gap: 20px; } .hero-phones a, .hero-phones .fax { font-size: 1.08rem; } }
+@media (max-width: 370px) { .hero-phones { column-gap: 14px; } .hero-phones a, .hero-phones .fax { font-size: 1rem; } }
+@media (min-width: 481px) and (max-width: 1190px) { .hero-phones { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 26px; } }
+
+/* ===== v14: email in the top bar stands out like the phone number ===== */
+.topbar a[href^="mailto:"] { font-size: 1.05rem; font-weight: 800; color: #fff; text-decoration: underline; text-decoration-color: #5fd6d2; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.topbar a[href^="mailto:"]:hover { color: #5fd6d2; }
+@media (min-width: 900px) { .topbar a[href^="mailto:"], .topbar a[href^="tel:"] { font-size: 1.15rem; } .topbar .tb-left { gap: 28px; } }
+@media (max-width: 480px) { .topbar .wrap { padding-inline: 12px; } .topbar .tb-left { gap: 4px 14px; justify-content: center; } .topbar a[href^="mailto:"], .topbar a[href^="tel:"] { font-size: 1rem; } }
+@media (max-width: 374px) { .topbar a[href^="mailto:"], .topbar a[href^="tel:"] { font-size: 0.95rem; } }
