@@ -945,7 +945,6 @@ html.quiet .scene .lights { opacity: 0.8; }
 .hero-phones .fax { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fff; font-family: "Rubik", sans-serif; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
 @media (min-width: 900px) { .hero-phones { column-gap: 20px; } .hero-phones a, .hero-phones .fax { font-size: 1.08rem; } }
 @media (max-width: 370px) { .hero-phones { column-gap: 14px; } .hero-phones a, .hero-phones .fax { font-size: 1rem; } }
-@media (min-width: 481px) and (max-width: 1190px) { .hero-phones { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 26px; } }
 
 /* ===== v14: email in the top bar stands out like the phone number ===== */
 .topbar a[href^="mailto:"] { font-size: 1.05rem; font-weight: 800; color: #fff; text-decoration: underline; text-decoration-color: #5fd6d2; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -960,3 +959,9 @@ html.quiet .scene .lights { opacity: 0.8; }
 @media (max-width: 480px) { .topbar a[href^="mailto:"] { font-size: 1.16rem; } .topbar a[href^="tel:"] { font-size: 0.98rem; } .topbar .tb-left { column-gap: 12px; } }
 @media (max-width: 385px) { .topbar a[href^="mailto:"] { font-size: 1.06rem; } .topbar a[href^="tel:"] { font-size: 0.9rem; } }
 @media (max-width: 350px) { .topbar a[href^="mailto:"] { font-size: 1.3rem; } .topbar a[href^="tel:"] { font-size: 1rem; } }
+
+/* ===== v17: email after the fax; the row spans the full hero width ===== */
+.hero-phones .mail { font-size: 1.15rem; text-decoration: underline; text-decoration-color: #5fd6d2; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (min-width: 1090px) { .hero-phones { flex-wrap: nowrap; } }
+@media (min-width: 761px) and (max-width: 1089px) { .hero-phones { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 28px; } }
+@media (max-width: 760px) { .hero-phones { display: grid; grid-template-columns: repeat(2, max-content); } .hero-phones .mail { grid-column: 1 / -1; justify-self: start; font-size: 1.25rem; } }
