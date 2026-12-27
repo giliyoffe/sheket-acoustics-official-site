@@ -904,10 +904,19 @@ html.quiet .scene .lights { opacity: 0.8; }
   .hero-flex > .exp-badge { position: absolute; top: 24px; left: 22px; }
   .hero h1 .ask { padding-inline-end: 106px; min-height: 94px; }
 }
-/* no stop button on the page now, so the motion ends by itself within 5 seconds (WCAG 2.2.2) */
+/* looping motion; visitors stop it from the accessibility menu (WCAG 2.2.2) */
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1 .shake { animation: rattle2 2.2s linear 0.3s 2; }
-  .hero-waves i { animation: quiet 4.6s ease-out var(--d, 0s) 1 both; }
+  .hero h1 .shake { animation: rattle2 2.6s linear 0.4s infinite; }
+  .hero-waves i { animation: loud 1.5s ease-in-out var(--d, 0s) infinite; }
 }
 .hero h1 .who { font-size: clamp(1.5rem, 2.7vw, 2.15rem); }
 .hero h1 .who-t { text-wrap: balance; }
+
+/* longer line under the logo */
+.brand small { text-wrap: balance; }
+.nav-links a { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1140px) {
+  .brand small { max-width: 17ch; line-height: 1.25; }
+  .nav-links { gap: 20px; }
+  .nav-call-desktop.btn-sm { font-size: 1.2rem; padding: 11px 18px; }
+}
