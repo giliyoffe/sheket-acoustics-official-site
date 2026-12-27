@@ -788,3 +788,15 @@ html.a11y-contrast .noise svg { color: #fff; }
   68% { transform: translate(-1px, 1px) rotate(-0.2deg); }
   84% { transform: translate(1px, 0); }
 }
+
+/* ===== v7: Amos, the noise fighter ===== */
+.hero h1 .ask { font-size: clamp(1.45rem, 3vw, 2.3rem); line-height: 1.25; }
+.hero h1 .name { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 700; line-height: 1.1; margin-top: 14px; }
+.hero h1 .big { margin-top: 0; }
+.hero .lead strong { display: block; font-size: 1.12em; }
+.noise-band h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 600; color: #cfe3e0; }
+.noise-band .huge { display: block; font-size: clamp(3.1rem, 8vw, 6rem); font-weight: 800; line-height: 1.05; color: #fff; margin-bottom: 10px; }
+@media (max-width: 480px) {
+  .noise-band .huge { font-size: 14vw; }
+  .hero h1 .name { margin-top: 6px; }
+}
